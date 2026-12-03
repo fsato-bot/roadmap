@@ -30,7 +30,7 @@
 <body>
 <div id="app"></div>
 <script>
-const state = { mode: "content", content: "mix", screen: "serp", pos: "all" };
+const state = { mode: "content", content: "mix", screen: "serp", pos: "all", pattern: "a" };
 
 function render() {
   const contentBtns = "";
@@ -38,19 +38,24 @@ function render() {
         <button class="${state.screen === "serp" ? "on" : ""}" data-set="screen" data-val="serp">求人検索</button>
         <button class="${state.screen === "job" ? "on" : ""}" data-set="screen" data-val="job">求人詳細</button>
       </div>`;
+  const patternBtns = state.mode === "all" || state.screen !== "serp" ? "" : `<div class="seg">
+        <button class="${state.pattern === "a" ? "on" : ""}" data-set="pattern" data-val="a">Aパタン</button>
+        <button class="${state.pattern === "b" ? "on" : ""}" data-set="pattern" data-val="b">Bパタン</button>
+      </div>`;
   const side = state.mode === "all"
     ? `<a class="tool-link" href="compare.html#company/serp/all">コンテンツ別に戻る</a>`
     : `<a class="tool-link" href="compare-all.html">全部載せ</a>`;
-  const src = `screen.html?mode=${state.mode}&content=${state.content}&screen=${state.screen}&pos=${state.pos}`;
+  const src = `screen.html?mode=${state.mode}&content=${state.content}&screen=${state.screen}&pos=${state.pos}&pattern=${state.pattern}`;
   document.getElementById("app").innerHTML = `<div class="tool">
       <div class="brand"><b>CMS設置モック</b><span>${state.mode === "all" ? "全部載せ" : "コンテンツ別"}　SP</span></div>
       ${contentBtns}
       ${screenBtns}
+      ${patternBtns}
       <div class="grow"></div>
       ${side}
     </div>
     <div class="stage"><iframe title="求人画面" src="${src}"></iframe></div>`;
-  const hash = state.mode === "all" ? "all" : `${state.content}/${state.screen}/${state.pos}`;
+  const hash = state.mode === "all" ? "all" : `${state.content}/${state.screen}/${state.pos}/${state.pattern}`;
   if (location.hash.slice(1) !== hash) history.replaceState(null, "", "#" + hash);
 }
 
@@ -77,10 +82,11 @@ document.getElementById("app").addEventListener("click", (e) => {
   const hash = location.hash.slice(1);
   if (hash === "all") state.mode = "all";
   else {
-    const [content, screen, pos] = hash.split("/");
+    const [content, screen, pos, pattern] = hash.split("/");
     if (content === "mix" || content === "company" || content === "story" || content === "career") state.content = "mix";
     if (screen === "serp" || screen === "job") state.screen = screen;
     if (pos && pos !== "top" && pos !== "gap" && pos !== "in") state.pos = pos;
+    if (pattern === "a" || pattern === "b") state.pattern = pattern;
   }
   render();
 })();

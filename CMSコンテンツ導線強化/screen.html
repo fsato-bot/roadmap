@@ -9,14 +9,26 @@
     .vj { background: #fff; }
     .vj-summary { padding: 16px 12px 14px; }
     .vj-summary h1 { margin-top: 8px; font-size: 18px; line-height: 1.45; color: var(--text); font-weight: 700; }
+    .vj-summary h1 a { color: inherit; text-decoration: none; }
+    .vj-summary h1 a:hover { text-decoration: underline; }
     .vj-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .vj-tabs span { text-align: center; padding: 12px 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
-    .vj-tabs span.on { color: var(--primary); box-shadow: inset 0 -3px 0 var(--blue); }
+    .vj-tabs button { width: 100%; border: 0; background: transparent; text-align: center; padding: 12px 4px; font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .vj-tabs button.on { color: var(--primary); box-shadow: inset 0 -3px 0 var(--blue); }
+    .vj-panel[hidden] { display: none; }
     .vj-anchors { display: flex; gap: 8px; overflow-x: auto; padding: 12px; background: var(--surface); }
     .vj-anchors span { flex: none; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; font-size: 12px; color: var(--primary); }
     .vj-sec { padding: 8px 16px 20px; border-top: 8px solid var(--surface); }
     .vj-sec h2 { font-size: 16px; color: var(--primary); margin: 12px 0; }
-    .vj-sec p { font-size: 14px; line-height: 1.7; }
+    .vj-sec p, .vj-sec li { font-size: 14px; line-height: 1.7; }
+    .vj-sec ul { padding-left: 1.2em; }
+    .vj-sec p + p, .vj-sec ul + p, .vj-sec p + ul { margin-top: 8px; }
+    .vj-dl { display: grid; gap: 12px; }
+    .vj-dl dt { color: var(--primary); font-size: 13px; font-weight: 700; }
+    .vj-dl dd { font-size: 14px; line-height: 1.7; }
+    .vj-dl p + p,
+    .vj-dl ul + p,
+    .vj-dl p + ul { margin-top: 8px; }
+    .vj-dl ul { padding-left: 1.2em; }
     .vj-reco { background: var(--surface); padding: 8px 0 20px; }
     .vj-reco h2 { font-size: 16px; color: var(--primary); padding: 12px 12px 8px; }
     .vj-feature { padding: 4px 12px 20px; border-top: 8px solid var(--surface); background: #fff; }
@@ -139,14 +151,14 @@
     .salary-banner:hover { border-color: #91bbd7; text-decoration: none; }
     .salary-banner:focus-visible { outline: 2px solid #1156bd; outline-offset: 3px; }
     .salary-banner__heading { position: relative; display: grid; gap: 5px; overflow-wrap: anywhere; }
-    .salary-banner__category { color: #18588f; font-size: clamp(12px, 3.65cqi, 16px); font-weight: 750; line-height: 1.3; }
-    .salary-banner__title { color: #0b4c83; font-size: clamp(17px, 5.2cqi, 24px); font-weight: 850; letter-spacing: .01em; line-height: 1.25; }
+    .salary-banner__category { color: #1156bd; font-size: clamp(12px, 3.65cqi, 16px); font-weight: 750; line-height: 1.3; }
+    .salary-banner__title { color: #1156bd; font-size: clamp(17px, 5.2cqi, 24px); font-weight: 850; letter-spacing: .01em; line-height: 1.25; }
     .salary-banner__heading::before { position: absolute; inset-block: 2px; inset-inline-start: -7px; width: 2px; border-radius: 2px; background: #79adc9; content: ""; }
     .salary-banner__pay { display: grid; justify-items: start; gap: 3px; padding: 8px clamp(7px, 2.4cqi, 12px) 9px; border: 1px solid rgb(255 255 255 / 94%); border-radius: 7px; background: rgb(255 255 255 / 82%); }
     .salary-banner__pay-label { color: #4d6286; font-size: 10px; font-weight: 750; line-height: 1.2; }
     .salary-banner__values { display: flex; align-items: baseline; gap: clamp(4px, 1.4cqi, 8px); white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1; }
     .salary-banner__before { color: #415779; font-size: clamp(14px, 4.3cqi, 20px); font-weight: 700; }
-    .salary-banner__after { color: #105c9d; font-size: clamp(23px, 7.2cqi, 32px); font-weight: 850; letter-spacing: -.025em; }
+    .salary-banner__after { color: #1156bd; font-size: clamp(23px, 7.2cqi, 32px); font-weight: 850; letter-spacing: -.025em; }
     .salary-banner__unit { margin-inline-start: 1px; font-size: 10px; font-weight: 750; letter-spacing: 0; }
     .salary-banner__flow { color: #5475a5; font-size: 11px; line-height: 1; }
     .salary-banner__chevron { width: 6px; height: 6px; margin-inline: 0 2px; transform: rotate(45deg); border-top: 1.5px solid #1156bd; border-right: 1.5px solid #1156bd; }
@@ -159,6 +171,133 @@
       .salary-banner { grid-template-columns: minmax(0, 1fr) auto; }
       .salary-banner__pay { grid-row: 2; justify-self: start; }
       .salary-banner__chevron { grid-column: 2; grid-row: 1 / 3; }
+    }
+    .examples-frame { container-type: inline-size; width: 100%; }
+    .examples {
+      --ink: #17365f;
+      --blue: #1156bd;
+      --accent: #1156bd;
+      padding: 13px clamp(9px, 3cqi, 16px) 11px;
+      border: 1px solid #c4ddec;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(132deg, transparent 19%, rgb(255 255 255 / 30%) 19% 24%,
+          transparent 24% 43%, rgb(255 255 255 / 28%) 43% 55%,
+          transparent 55% 73%, rgb(255 255 255 / 36%) 73% 81%, transparent 81%),
+        linear-gradient(106deg, #e7eefb, #daedfa 54%, #bee7f6);
+      color: var(--ink);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    }
+    .examples__heading {
+      margin: 0 0 12px;
+      padding: 0 0 0 8px;
+      border-inline-start: 2px solid #79adc9;
+      color: var(--blue);
+      font-size: clamp(17px, 5cqi, 24px);
+      font-weight: 850;
+      line-height: 1.3;
+    }
+    .examples__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 2.2cqi, 12px); }
+    .example {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 5;
+      row-gap: 8px;
+      min-width: 0;
+      padding: clamp(8px, 2.6cqi, 14px);
+      border: 1px solid #d5e3f1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .example:hover { border-color: #8bb7db; text-decoration: none; }
+    .example:focus-visible,
+    .examples__more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .example__tag { justify-self: start; align-self: start; padding: 3px 6px; border-radius: 4px; background: #eaf3fc; color: var(--blue); font-size: 10px; font-weight: 750; line-height: 1.35; }
+    .example__title { margin: 0; font-size: clamp(12px, 3.65cqi, 16px); font-weight: 800; line-height: 1.45; overflow-wrap: anywhere; }
+    .example__roles { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 4px; padding: 6px; border-radius: 5px; background: #f1f6fc; }
+    .example__role { display: grid; align-self: start; gap: 2px; color: #23466c; font-size: 10px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+    .example__label { color: #4d6481; font-size: 9px; font-weight: 550; }
+    .example__flow { color: #4d6481; font-size: 10px; line-height: 1; }
+    .example__pay { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px; color: #415779; font-size: 10px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .example__pay strong { color: var(--blue); font-size: clamp(13px, 4.2cqi, 19px); font-weight: 850; }
+    .example__pay small { font-size: 9px; }
+    .example__before, .example__after { white-space: nowrap; }
+    .example__link, .examples__more { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: var(--blue); font-size: clamp(10px, 3cqi, 13px); font-weight: 750; line-height: 1.3; }
+    .examples__more { justify-content: flex-end; width: fit-content; margin: 10px 0 0 auto; text-underline-offset: 3px; }
+    .examples__more:hover { text-decoration: underline; }
+    .example__chevron { display: grid; flex: 0 0 17px; width: 17px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; }
+    .example__chevron::before { width: 4px; height: 4px; transform: translateX(-1px) rotate(45deg); border-top: 1.4px solid currentColor; border-right: 1.4px solid currentColor; content: ""; }
+    .examples__more .example__chevron { flex: 0 0 auto; width: 7px; height: 7px; aspect-ratio: auto; border-radius: 0; background: none; color: currentColor; }
+    .examples__more .example__chevron::before { width: 6px; height: 6px; border-top-width: 1.5px; border-right-width: 1.5px; }
+    @container (max-width: 325px) {
+      .example__pay { gap: 2px; font-size: 9px; }
+      .example__pay strong { font-size: 13px; }
+      .example__pay small { font-size: 8px; }
+    }
+    @container (max-width: 285px) {
+      .examples__grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .career-topics-frame { container-type: inline-size; width: 100%; }
+    .career-topics {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(11px, 3.2cqi, 22px);
+      border: 1px solid #5aa3cc;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(132deg, transparent 31%, rgb(166 230 255 / 14%) 31% 66%, transparent 66%),
+        linear-gradient(106deg, #4276a3 0%, #428cb9 59%, #4fb3da 100%);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    }
+    .career-topics::before,
+    .career-topics::after {
+      position: absolute;
+      z-index: -1;
+      width: 10cqi;
+      height: 62cqi;
+      transform: rotate(41deg);
+      clip-path: polygon(50% 0, 100% 28%, 69% 28%, 69% 100%, 31% 100%, 31% 28%, 0 28%);
+      background: linear-gradient(#d6f4ff78, #d6f4ff16);
+      pointer-events: none;
+      content: "";
+    }
+    .career-topics::before { right: 28cqi; bottom: -16cqi; }
+    .career-topics::after { right: 5cqi; bottom: -8cqi; width: 11cqi; }
+    .career-topics__heading { position: relative; margin: 0 0 clamp(8px, 2.4cqi, 14px); color: #fff; font-size: clamp(15px, 4.4cqi, 24px); font-weight: 850; line-height: 1.3; }
+    .career-topics__list { position: relative; display: grid; gap: clamp(7px, 2.1cqi, 13px); margin: 0; padding: 0; list-style: none; }
+    .career-topic {
+      display: grid;
+      grid-template-columns: clamp(75px, 26cqi, 182px) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: clamp(6px, 2.15cqi, 18px);
+      box-sizing: border-box;
+      min-height: clamp(52px, 14.5cqi, 82px);
+      padding: 9px clamp(8px, 2.5cqi, 18px);
+      border-radius: 8px;
+      background: #fff;
+      color: #17365f;
+      text-decoration: none;
+    }
+    .career-topic:hover { text-decoration: none; }
+    .career-topic__category { justify-self: stretch; padding: .35em .55em; border: 1px solid #1156bd; border-radius: 999px; background: #fff; color: #1156bd; font-size: clamp(10px, 3.2cqi, 15px); font-weight: 700; line-height: 1.25; text-align: center; }
+    .career-topic__question { font-size: clamp(11px, 3.3cqi, 18px); font-weight: 800; line-height: 1.4; white-space: nowrap; }
+    .career-topic__key { color: #1156bd; font-size: 1.15em; }
+    .career-topic__chevron { display: grid; box-sizing: border-box; width: clamp(22px, 6.2cqi, 36px); aspect-ratio: 1; place-items: center; border: 1px solid #1156bd; border-radius: 50%; background: #1156bd; color: #fff; }
+    .career-topic__chevron::before { width: 28%; height: 28%; transform: translateX(-11%) rotate(45deg); border-top: 1.6px solid currentColor; border-right: 1.6px solid currentColor; content: ""; }
+    .career-topic:hover .career-topic__chevron,
+    .career-topic:focus-visible .career-topic__chevron { background: #fff; color: #1156bd; }
+    .career-topic:focus-visible { outline: 2px solid #1156bd; outline-offset: 3px; }
+    @container (max-width: 290px) {
+      .career-topics { padding-inline: 8px; }
+      .career-topic { grid-template-columns: clamp(64px, 25cqi, 75px) minmax(0, 1fr) auto; gap: 5px; padding-inline: 7px; }
+      .career-topic__category { font-size: clamp(8px, 3.1cqi, 10px); }
+      .career-topic__question { font-size: clamp(9px, 3.4cqi, 11px); }
+      .career-topic__chevron { width: 20px; }
     }
     .story-banner--path .story-banner__label { width: 74cqi; gap: .45cqi; }
     .story-banner--path .story-banner__topic { color: #172c55; font-size: 4.15cqi; font-weight: 700; letter-spacing: 0; line-height: 1.2; overflow-wrap: normal; }
@@ -299,6 +438,7 @@ const mode = q.get("mode") === "all" ? "all" : "content";
 const content = q.get("content") || "mix";
 const screen = q.get("screen") === "job" ? "job" : "serp";
 const pos = q.get("pos") || "all";
+const pattern = q.get("pattern") === "b" ? "b" : "a";
 const show = (kind, place) => {
   if (mode === "all") return true;
   if (content === "mix" || content === "career") {
@@ -379,7 +519,39 @@ function jobCard(job) {
     ${job.feature && show("company", "in") ? teaser(job.feature) : ""}
   </article>`;
 }
+function examplesBanner() {
+  const href = "https://www.r-agent.com/guide/story/";
+  return `<div class="examples-frame"><section class="examples">
+    <h2 class="examples__heading"><span>金融保険営業</span>の転職成功事例</h2>
+    <div class="examples__grid">
+      <a class="example" href="${href}" target="_blank" rel="noopener">
+        <span class="example__tag">同業界へ転職</span>
+        <span class="example__title">金融営業から同業界の法人営業へ</span>
+        <span class="example__roles">
+          <span class="example__role"><span class="example__label">転職前</span>金融営業</span>
+          <span class="example__flow" aria-hidden="true">→</span>
+          <span class="example__role"><span class="example__label">転職後</span>金融業界の法人営業</span>
+        </span>
+        <span class="example__pay">年収 <span class="example__before">800万円</span> <span>→</span> <strong class="example__after">820<small>万円</small></strong></span>
+        <span class="example__link">事例を読む<span class="example__chevron" aria-hidden="true"></span></span>
+      </a>
+      <a class="example" href="${href}" target="_blank" rel="noopener">
+        <span class="example__tag">異業界へ転職</span>
+        <span class="example__title">金融営業から化粧品メーカーの営業へ</span>
+        <span class="example__roles">
+          <span class="example__role"><span class="example__label">転職前</span>金融営業</span>
+          <span class="example__flow" aria-hidden="true">→</span>
+          <span class="example__role"><span class="example__label">転職後</span>化粧品の営業</span>
+        </span>
+        <span class="example__pay">年収 <span class="example__before">400万円</span> <span>→</span> <strong class="example__after">460<small>万円</small></strong></span>
+        <span class="example__link">事例を読む<span class="example__chevron" aria-hidden="true"></span></span>
+      </a>
+    </div>
+    <a class="examples__more" href="${href}" target="_blank" rel="noopener">転職成功事例をもっと見る<span class="example__chevron" aria-hidden="true"></span></a>
+  </section></div>`;
+}
 function storyBanner() {
+  if (pattern === "b") return examplesBanner();
   return `<div class="salary-banner-frame"><a class="salary-banner" href="https://www.r-agent.com/guide/story/" target="_blank" rel="noopener">
     <span class="salary-banner__heading">
       <span class="salary-banner__category"><span>金融保険営業</span>の</span>
@@ -396,7 +568,19 @@ function storyBanner() {
     <span class="salary-banner__chevron" aria-hidden="true"></span>
   </a></div>`;
 }
+function topicsBanner() {
+  const item = (href, category, question) => `<li><a class="career-topic" href="${href}" target="_blank" rel="noopener"><span class="career-topic__category">${category}</span><span class="career-topic__question">${question}</span><span class="career-topic__chevron" aria-hidden="true"></span></a></li>`;
+  return `<div class="career-topics-frame"><section class="career-topics">
+    <h2 class="career-topics__heading"><span>金融保険営業</span>のキャリアパス</h2>
+    <ul class="career-topics__list">
+      ${item("https://www.r-agent.com/guide/careerpath/financial-insurance-sales/?career=financial-insurance-sales", "同業界へ転職", "した方の<span class=\"career-topic__key\">特徴</span>は？")}
+      ${item("https://www.r-agent.com/guide/careerpath/financial-insurance-sales/?career=it-saas-sales", "異業界へ転職", "した方の<span class=\"career-topic__key\">年収変化</span>は？")}
+      ${item("https://www.r-agent.com/guide/careerpath/financial-insurance-sales/?career=consultant", "職種チェンジ", "した方の<span class=\"career-topic__key\">経験／スキル</span>は？")}
+    </ul>
+  </section></div>`;
+}
 function pathBanner() {
+  if (pattern === "b") return topicsBanner();
   return `<a class="path-banner" href="https://www.r-agent.com/guide/careerpath/financial-insurance-sales/" target="_blank" rel="noopener">
     <span class="path-banner__label">
       <span class="path-banner__topic"><span>金融保険営業</span>が選ぶ</span>
@@ -508,7 +692,7 @@ function serp() {
   </main>`;
 }
 function viewjob() {
-  const job = jobs[1];
+  const jobHref = "https://www.r-agent.com/viewjob/jk9475dc109c2eb0b3/?betk=SoAS67I2czonC_TwMB0JbzkdCdPP&jrtk=5-nrt1-3-1k7jg4ksd24gai00&referrerId=073&seqNo=4&placementId=recruit-ragsite-companypage";
   return `${header()}
   <main class="vj">
     <nav class="wrap breadcrumb">
@@ -516,18 +700,157 @@ function viewjob() {
     </nav>
     <div class="vj-summary">
       <span class="job-type">正社員</span>
-      <p class="job-company"><a href="https://www.r-agent.com/company/d6215/">株式会社ナハト</a></p>
-      <h1>${job.title}</h1>
+      <p class="job-company"><a href="https://www.r-agent.com/company/43657/" target="_blank" rel="noopener">三菱UFJモルガン・スタンレー証券株式会社</a></p>
+      <h1><a href="${jobHref}" target="_blank" rel="noopener">【社内SE/オープンポジション】MUFGグループで大規模案件に携わる/金融未経験可 社内システムエンジニア</a></h1>
       <div class="job-meta">
-        <div><img src="assets/salary.svg" alt=""><strong>${job.salary}</strong></div>
-        <div><img src="assets/location.svg" alt=""><span>${job.city}</span></div>
+        <div><img src="assets/salary.svg" alt=""><strong>月給33万8000円以上</strong></div>
+        <div><img src="assets/location.svg" alt=""><span>東京都文京区</span></div>
       </div>
     </div>
-    <div class="vj-tabs"><span class="on">仕事概要</span><span>応募について</span><span>採用企業情報</span></div>
-    <div class="vj-anchors"><span>仕事内容</span><span>求める人材</span><span>給与</span><span>勤務地</span><span>勤務時間</span></div>
-    <section class="vj-sec"><h2>仕事内容</h2><p>${job.description}</p></section>
-    <section class="vj-sec"><h2>求める人材</h2><p>広告やSNSの提案経験がある方。業界未経験でも、金融保険営業の経験があれば応募できます。</p></section>
-    <section class="vj-sec"><h2>給与</h2><p>${job.salary}</p></section>
+    <div class="vj-tabs" role="tablist">
+      <button type="button" class="on" role="tab" aria-selected="true" data-tab="overview">仕事概要</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="apply">応募について</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="company">採用企業情報</button>
+    </div>
+    <div class="vj-panel" data-panel="overview">
+    <div class="vj-anchors"><span>仕事内容</span><span>求めている人材</span><span>勤務地</span><span>給与</span><span>勤務時間</span></div>
+    <section class="vj-sec"><h2>仕事内容</h2>
+      <dl class="vj-dl">
+        <dt>企業名</dt><dd>三菱ＵＦＪモルガン・スタンレー証券株式会社</dd>
+        <dt>求人名</dt><dd>【社内SE/オープンポジション】MUFGグループで大規模案件に携わる/金融未経験可</dd>
+        <dt>仕事の内容</dt>
+        <dd>
+          <p>経験や志向性に応じて、多様なサービスのシステム企画開発やプロジェクト管理を最上流工程からお任せし、将来の主導的役割を目指します。</p>
+          <p>【業務例】</p>
+          <ul>
+            <li>何百億円規模におよぶ基幹システムの企画および開発</li>
+            <li>大量の注文を高速で処理する株トレードシステムの構築</li>
+            <li>ネットトレードシステムにおける画面デザインや操作性の改善</li>
+            <li>データを活用した分析システムやノーコードツールの導入・開発</li>
+            <li>将来的なグループ共同施策への参画や大規模プロジェクトの推進</li>
+          </ul>
+          <p>【入社後の成長イメージ】</p>
+          <ul>
+            <li>担当領域、役割については、各人の経験とスキルや希望等に応じて案件/役割を割り当てるため、それぞれの立場で活躍が可能です。</li>
+            <li>まずは小規模案件を担当し、順次、大規模案件や難易度の高い案件の担当（PL、PM）にステップアップしていただけます。</li>
+          </ul>
+          <p>【在宅勤務について】</p>
+          <ul>
+            <li>システム部門員にモバイルPCとiPhoneを貸与。</li>
+            <li>各人の働き方に応じてフレキシブルに在宅勤務を活用できる体制となっております。</li>
+          </ul>
+          <p>【従事すべき業務の変更範囲】</p>
+          <p>当社およびグループ会社における業務全般</p>
+        </dd>
+        <dt>募集職種</dt><dd>【社内SE/オープンポジション】MUFGグループで大規模案件に携わる/金融未経験可</dd>
+      </dl>
+    </section>
+    <section class="vj-sec"><h2>求めている人材</h2>
+      <dl class="vj-dl">
+        <dt>必要な経験・能力等</dt>
+        <dd>
+          <p>【必須】</p>
+          <ul><li>SEとしての実務経験3年以上(事業会社/SIer不問※金融・証券知識不問)</li></ul>
+          <p>【歓迎】</p>
+          <ul>
+            <li>金融システムもしくは金融業界のご経験</li>
+            <li>要件定義のご経験</li>
+          </ul>
+          <p>【魅力・やりがい】</p>
+          <p>何百億円規模の大規模システムや、最上流工程に金融知識ゼロから挑戦できます。独自の研修やMUFGの充実した研修体系、資格取得支援を活用してPMへ着実にスキルアップ可能。</p>
+          <p>さらに、有給平均17.5日、6年連続育休取得率100%など、働き方改革が進むホワイトな環境で、腰を据えて裁量大きく活躍できる高い満足感があります。</p>
+        </dd>
+        <dt>学歴・資格</dt>
+        <dd>学歴：大学院 大学<br>語学力：<br>資格：</dd>
+      </dl>
+    </section>
+    <section class="vj-sec"><h2>職場環境</h2>
+      <dl class="vj-dl">
+        <dt>配属先情報</dt>
+        <dd>IT開発部<br>※ご経験、ご志向性に応じて、配属先を決定させていただく予定です。</dd>
+      </dl>
+    </section>
+    <section class="vj-sec"><h2>勤務地</h2>
+      <dl class="vj-dl">
+        <dt>所在地</dt><dd>東京都文京区目白台3-29-20<br>三菱UFJモルガン・スタンレー証券株式会社</dd>
+        <dt>予定勤務地</dt><dd>東京都文京区</dd>
+        <dt>勤務地①</dt>
+        <dd>所在地：東京都 文京区 目白台3-29-20（在宅勤務可）<br>最寄駅：東京メトロ 有楽町線 護国寺駅 徒歩3分<br>喫煙環境：屋内全面禁煙<br>備考：【就業場所の変更範囲】当社およびグループ会社内の拠点<br>転勤：当面無</dd>
+      </dl>
+    </section>
+    <section class="vj-sec"><h2>給与</h2>
+      <dl class="vj-dl">
+        <dt>月給</dt><dd>33万8000円以上</dd>
+        <dt>想定年収</dt><dd>670万円～1,150万円</dd>
+        <dt>雇用形態</dt><dd>正社員<br>期間の定め：無</dd>
+        <dt>賃金形態</dt>
+        <dd>形態：月給制<br>備考：月給￥338,000～ 基本給￥338,000～を含む/月<br>■賞与実績:年1回※賞与金額は毎年変動となります<br>諸手当：通勤手当（会社規定に基づき支給）、残業手当（残業時間に応じて別途支給）</dd>
+        <dt>試用期間</dt><dd>有<br>期間：6ヶ月<br>備考：変更無</dd>
+      </dl>
+    </section>
+    <section class="vj-sec"><h2>勤務時間</h2>
+      <dl class="vj-dl">
+        <dt>就業時間</dt>
+        <dd>固定時間制<br>08:40～17:10（1日あたり所定労働時間07時間30分）<br>休憩：60分<br>残業：有</dd>
+      </dl>
+    </section>
+    <section class="vj-sec"><h2>休日・休暇</h2>
+      <p>休日：127日<br>（内訳）完全週休二日制 土曜 日曜 祝日<br>その他（年末年始/リフレッシュ休暇(夏季休暇)5日）<br>有給休暇：有（～21日）（初年度：4～17日（入社月によって異なる））</p>
+    </section>
+    <section class="vj-sec"><h2>待遇・福利厚生</h2>
+      <p>【保険制度】</p>
+      <ul>
+        <li>雇用保険</li>
+        <li>労災保険</li>
+        <li>健康保険</li>
+        <li>厚生年金</li>
+      </ul>
+      <p>在宅勤務（全従業員利用可）<br>リモートワーク可（全従業員利用可）<br>副業OK（一部従業員利用可）<br>時短制度（一部従業員利用可）<br>出産・育児支援制度（全従業員利用可）<br>資格取得支援制度（全従業員利用可）<br>研修支援制度（全従業員利用可）</p>
+      <p>退職金：有<br>社会保険：健康保険 厚生年金保険 雇用保険 労災保険<br>寮・社宅：有<br>その他制度：慶弔休暇・産前産後休暇・育児休暇・看護休暇（有給：子供1人の場合5日、2人以上の場合10日）<br>制度備考：従業員持株制度、財形貯蓄制度、退職金制度、確定拠出年金制度、社宅制度など</p>
+      <p>【スキルアップについて】</p>
+      <ul>
+        <li>IT関連資格の通信教育/試験料支援制度あり</li>
+        <li>当社独自の研修だけでなく、MUFGの研修体系にも参加可</li>
+      </ul>
+      <p>ご自身の担当業務や、興味・関心に応じて参加可能なプログラムとなっており、内容も充実。スキルアップも図れる環境をご用意しています。</p>
+      <p>【その他】</p>
+      <ul>
+        <li>全社有給平均取得日数17.5日（2025年度）</li>
+        <li>育児休暇取得率は、6年連続100％を達成中</li>
+        <li>健康経営優良法人「ホワイト500」に2年連続認定</li>
+      </ul>
+    </section>
+    </div>
+    <div class="vj-panel" data-panel="apply" hidden>
+      <section class="vj-sec"><h2>選考の流れ</h2>
+        <dl class="vj-dl">
+          <dt>選考内容</dt>
+          <dd>面接回数：3～4回（目安）<br>筆記試験：無<br>採用人数：6名</dd>
+          <dt>求人エントリーにあたって</dt>
+          <dd>
+            <p>この求人はリクルートエージェント（株式会社インディードリクルートパートナーズ運営）が掲載する求人情報の一部のみの転載です。</p>
+            <p>※本ページで応募ボタンをクリック後、リクルートエージェントに新規会員登録またはログインいただき、求人内容を確認後正式な応募手続きをお願いいたします。</p>
+            <p>※応募のタイミングによっては本求人は掲載を終了している可能性がございます。あらかじめご承知おきください。</p>
+          </dd>
+        </dl>
+      </section>
+      <section class="vj-sec"><h2>募集人数</h2><p>6名</p></section>
+    </div>
+    <div class="vj-panel" data-panel="company" hidden>
+      <section class="vj-sec"><h2>企業名</h2><p>三菱ＵＦＪモルガン・スタンレー証券株式会社</p></section>
+      <section class="vj-sec"><h2>事業内容</h2><p>個人・法人のお客さまへの資産運用コンサルティング、債券・デリバティブなどの市場商品の提供、株式新規公開・M&Aなどの投資銀行業務、投資情報の収集・分析・提供などのリサーチ業務など</p></section>
+      <section class="vj-sec"><h2>設立</h2><p>1948年03月04日</p></section>
+      <section class="vj-sec"><h2>代表者</h2><p>関 浩之</p></section>
+      <section class="vj-sec"><h2>従業員数</h2><p>5,688人</p></section>
+      <section class="vj-sec"><h2>資本金</h2><p>40,500百万円</p></section>
+      <section class="vj-sec"><h2>株式公開</h2><p>プライム市場</p></section>
+      <section class="vj-sec"><h2>主な株主</h2><p>三菱UFJ証券ホールディングス(株) 60%<br>モルガン・スタンレー・HD 40%</p></section>
+      <section class="vj-sec"><h2>本社所在地</h2><p>〒100-8127 東京都千代田区大手町1-9-2</p></section>
+      <section class="vj-sec"><h2>本社以外の事業所</h2><p>24支店 37ブロック</p></section>
+      <section class="vj-sec"><h2>関連会社</h2><p>三菱ＵＦＪフィナンシャルグループとMorgan StanleyのJV</p></section>
+      <section class="vj-sec"><h2>決算情報</h2><p>決算期2024/03 売上高349,496百万円 経常利益71,860百万円<br>決算期2025/03 売上高371,107百万円 経常利益78,214百万円<br>※決済単位：単体</p></section>
+      <section class="vj-sec"><h2>求人取扱いエージェント</h2><p>リクルートエージェント</p></section>
+    </div>
     ${companyGuideCard()}
     <section class="vj-reco">
       <h2>おすすめの求人</h2>
@@ -536,6 +859,22 @@ function viewjob() {
   </main>`;
 }
 document.getElementById("root").innerHTML = (content === "mix" && screen === "job" && mode !== "all") ? viewjob() : serp();
+const tablist = document.querySelector(".vj-tabs");
+if (tablist) {
+  tablist.addEventListener("click", (event) => {
+    const btn = event.target.closest("button[data-tab]");
+    if (!btn) return;
+    tablist.querySelectorAll("button").forEach((item) => {
+      const on = item === btn;
+      item.classList.toggle("on", on);
+      item.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".vj-panel").forEach((panel) => {
+      panel.hidden = panel.dataset.panel !== btn.dataset.tab;
+    });
+    tablist.scrollIntoView({ block: "start" });
+  });
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CMS設置モック SP｜求人検索・求人詳細</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; background: #e7ebf1; color: #333; }
+  button { font-family: inherit; cursor: pointer; }
+  a { color: inherit; }
+  .tool {
+    min-height: 56px; background: #1b2433; color: #fff;
+    display: flex; align-items: center; gap: 12px; padding: 8px 14px;
+    position: sticky; top: 0; z-index: 5;
+  }
+  .brand { display: flex; flex-direction: column; min-width: 150px; }
+  .brand b { font-size: 14px; }
+  .brand span { font-size: 11px; color: #b7c0ce; }
+  .seg { display: flex; background: #111826; border-radius: 10px; padding: 3px; gap: 2px; }
+  .seg button { border: 0; background: transparent; color: #c9d2e0; border-radius: 8px; padding: 7px 10px; font-size: 12px; }
+  .seg button.on { background: #fff; color: #1b2433; font-weight: 700; }
+  .tool-link { color: #d7deea; font-size: 12px; text-decoration: underline; white-space: nowrap; }
+  .grow { flex: 1; }
+  .stage { height: calc(100vh - 56px); display: flex; justify-content: center; padding: 18px 16px 28px; }
+  iframe { width: 390px; height: 100%; border: 0; background: #f5f6fa; box-shadow: 0 8px 28px rgba(22,34,51,.12); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const state = { mode: "content", content: "mix", screen: "serp", pos: "all" };
+
+function render() {
+  const contentBtns = "";
+  const screenBtns = state.mode === "all" ? "" : `<div class="seg">
+        <button class="${state.screen === "serp" ? "on" : ""}" data-set="screen" data-val="serp">求人検索</button>
+        <button class="${state.screen === "job" ? "on" : ""}" data-set="screen" data-val="job">求人詳細</button>
+      </div>`;
+  const side = state.mode === "all"
+    ? `<a class="tool-link" href="compare.html#company/serp/all">コンテンツ別に戻る</a>`
+    : `<a class="tool-link" href="compare-all.html">全部載せ</a>`;
+  const src = `screen.html?mode=${state.mode}&content=${state.content}&screen=${state.screen}&pos=${state.pos}`;
+  document.getElementById("app").innerHTML = `<div class="tool">
+      <div class="brand"><b>CMS設置モック</b><span>${state.mode === "all" ? "全部載せ" : "コンテンツ別"}　SP</span></div>
+      ${contentBtns}
+      ${screenBtns}
+      <div class="grow"></div>
+      ${side}
+    </div>
+    <div class="stage"><iframe title="求人画面" src="${src}"></iframe></div>`;
+  const hash = state.mode === "all" ? "all" : `${state.content}/${state.screen}/${state.pos}`;
+  if (location.hash.slice(1) !== hash) history.replaceState(null, "", "#" + hash);
+}
+
+document.getElementById("app").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-set]");
+  if (!btn) return;
+  const key = btn.dataset.set;
+  const val = btn.dataset.val;
+  if (key === "content") {
+    state.mode = "content";
+    state.content = val;
+    state.screen = "serp";
+    state.pos = "all";
+  } else if (key === "screen") {
+    state.screen = val;
+    state.pos = "all";
+  } else {
+    state[key] = val;
+  }
+  render();
+});
+
+(() => {
+  const hash = location.hash.slice(1);
+  if (hash === "all") state.mode = "all";
+  else {
+    const [content, screen, pos] = hash.split("/");
+    if (content === "mix" || content === "company" || content === "story" || content === "career") state.content = "mix";
+    if (screen === "serp" || screen === "job") state.screen = screen;
+    if (pos && pos !== "top" && pos !== "gap" && pos !== "in") state.pos = pos;
+  }
+  render();
+})();
+</script>
+</body>
+</html>

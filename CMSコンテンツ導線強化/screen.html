@@ -428,6 +428,57 @@
     .support-cta__photo { position: absolute; z-index: 0; right: 0; bottom: 0; width: 160px; height: 160px; pointer-events: none; }
     .support-cta--register .support-cta__lead { flex-basis: 100%; }
     .support-cta--register .support-cta__photo { width: 150px; height: auto; }
+    .story-rail { min-width: 0; margin: 0 -8px; padding: 32px 12px 36px; background: #f0f3ff; }
+    .story-rail__head { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-left: 16px; }
+    .story-rail__head::before { content: ""; position: absolute; left: 0; top: 2px; width: 4px; height: 24px; border-radius: 2px; background: #d1d1d1; }
+    .story-rail__head h2 { margin: 0; color: #1f3566; font-size: 20px; font-weight: 700; line-height: 1.4; }
+    .story-rail__lead { margin: 0; color: #333; font-size: 14px; font-weight: 400; line-height: 1.6; }
+    .story-rail__scroller { display: flex; gap: 12px; min-width: 0; margin: 24px -12px 0; padding: 0 12px 8px; overflow-x: auto; scrollbar-width: none; }
+    .story-rail__scroller::-webkit-scrollbar { display: none; }
+    .story-rail__dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+    .story-rail__dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #c5cee6; cursor: pointer; }
+    .story-rail__dots button.on { background: #1f3566; }
+    .story-card { flex: 0 0 310px; display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid #e5e5e5; border-radius: 16px; background: #fff; box-shadow: 0 2px 6px #0000001f; color: inherit; text-decoration: none; }
+    .story-card:hover { text-decoration: none; }
+    .story-card__profile { display: flex; align-items: center; gap: 4px; }
+    .story-card__icon { position: relative; flex: none; width: 40px; height: 40px; overflow: hidden; }
+    .story-card__bg, .story-card__art { position: absolute; display: block; }
+    .story-card__bg { left: 0; top: 0; }
+    .story-card__art--1 { left: 2.22px; top: 2.22px; }
+    .story-card__art--2 { left: 0; top: 2.22px; }
+    .story-card__art--3a, .story-card__art--3b { left: 2.96px; top: 2.96px; }
+    .story-card__art--4 { left: -5.92px; top: .74px; }
+    .story-card__facts { display: flex; flex: 1; min-width: 0; }
+    .story-card__fact { flex: 1; min-width: 0; padding: 4px 8px; text-align: center; }
+    .story-card__fact + .story-card__fact { border-left: 1px dashed #e5e5e5; }
+    .story-card__fact small { display: block; color: #8c8c8c; font-size: 10px; font-weight: 300; line-height: 1.4; letter-spacing: .2px; }
+    .story-card__fact b { display: block; color: #1f3566; font-size: 12px; font-weight: 700; line-height: 1.5; letter-spacing: .24px; }
+    .story-card__title { color: #1f3566; font-size: 16px; font-weight: 700; line-height: 1.5; letter-spacing: .32px; }
+    .story-card__change { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 10px; border-radius: 10px; background: #f5f6fa; }
+    .story-card__pill { width: 100%; padding: 2px 12px; border-radius: 999px; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.5; letter-spacing: .24px; }
+    .story-card__pill--before { background: #fff; color: #333; }
+    .story-card__pill--after { background: #1156bd; color: #fff; }
+    .story-card__rows { width: 100%; }
+    .story-card__row { display: flex; align-items: center; gap: 2px; padding: 4px; border-bottom: 1px solid #e5e5e5; }
+    .story-card__row:last-child { border-bottom: 0; }
+    .story-card__row span { flex: none; color: #8c8c8c; font-size: 10px; font-weight: 300; line-height: 1.4; letter-spacing: .2px; }
+    .story-card__row b { min-width: 0; overflow: hidden; color: #333; font-size: 12px; font-weight: 700; line-height: 1.5; letter-spacing: .24px; white-space: nowrap; text-overflow: ellipsis; }
+    .story-card__row b.pay { font-size: 14px; letter-spacing: .28px; }
+    .story-card__row b.pay.next { color: #1f3566; }
+    .story-card__arrow { display: block; transform: rotate(-90deg) scaleY(-1); }
+    .story-rail__more { display: flex; align-items: center; justify-content: center; width: 280px; height: 56px; margin: 20px auto 0; border-radius: 16px; background: #0066ff; color: #fff; font-size: 16px; font-weight: 700; line-height: 1.5; text-decoration: none; }
+    .story-rail__more:hover { text-decoration: none; }
+    .story-peek__card { margin-top: 24px; padding: 16px; border: 1px solid #e5e5e5; border-radius: 16px; background: #fff; box-shadow: 0 2px 6px #0000001f; }
+    .story-peek__toggle { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+    .story-peek__title { color: #1f3566; font-size: 16px; font-weight: 700; line-height: 1.5; letter-spacing: .32px; }
+    .story-peek__hint { color: #1156bd; font-size: 14px; font-weight: 700; line-height: 1.5; }
+    .story-peek__excerpt { margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e5e5; }
+    .story-peek__q { margin: 0; padding-bottom: 12px; border-bottom: 1px solid #e5e5e5; color: #1f3566; font-size: 18px; font-weight: 700; line-height: 1.5; }
+    .story-peek__quote { margin: 16px 0 0; padding-left: 12px; border-left: 4px solid #d1d1d1; color: #1f3566; font-size: 15px; font-weight: 700; line-height: 1.7; }
+    .story-peek__body { margin-top: 16px; color: #333; font-size: 14px; line-height: 1.8; }
+    .story-peek__body p { margin: 0 0 14px; }
+    .story-peek__all { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; margin-top: 4px; border-radius: 12px; background: #0066ff; color: #fff; font-size: 16px; font-weight: 700; line-height: 1.5; text-decoration: none; }
+    .story-peek__all:hover { text-decoration: none; }
   </style>
 </head>
 <body>
@@ -438,7 +489,7 @@ const mode = q.get("mode") === "all" ? "all" : "content";
 const content = q.get("content") || "mix";
 const screen = q.get("screen") === "job" ? "job" : "serp";
 const pos = q.get("pos") || "all";
-const pattern = q.get("pattern") === "b" ? "b" : "a";
+const pattern = q.get("pattern") === "b" || q.get("pattern") === "c" || q.get("pattern") === "d" ? q.get("pattern") : "a";
 const show = (kind, place) => {
   if (mode === "all") return true;
   if (content === "mix" || content === "career") {
@@ -550,7 +601,70 @@ function examplesBanner() {
     <a class="examples__more" href="${href}" target="_blank" rel="noopener">転職成功事例をもっと見る<span class="example__chevron" aria-hidden="true"></span></a>
   </section></div>`;
 }
+function storyRail() {
+  const href = "https://www.r-agent.com/guide/story/";
+  const icons = {
+    1: `<img class="story-card__bg" src="assets/story-icon-bg-1.svg" alt=""><img class="story-card__art story-card__art--1" src="assets/story-icon-1.svg" alt="">`,
+    2: `<img class="story-card__bg" src="assets/story-icon-bg-2.svg" alt=""><img class="story-card__art story-card__art--2" src="assets/story-icon-2.svg" alt="">`,
+    3: `<img class="story-card__bg" src="assets/story-icon-bg-3.svg" alt=""><img class="story-card__art story-card__art--3a" src="assets/story-icon-3a.svg" alt=""><img class="story-card__art story-card__art--3b" src="assets/story-icon-3b.svg" alt="">`,
+    4: `<img class="story-card__bg" src="assets/story-icon-bg-4.svg" alt=""><img class="story-card__art story-card__art--4" src="assets/story-icon-4.svg" alt="">`
+  };
+  const stories = [
+    { icon: 1, age: "50代前半", beforeJob: "金融保険営業", afterJob: "医薬品の営業", beforeIndustry: "金融", afterIndustry: "医薬品", beforePay: "520万円", afterPay: "610万", title: "50代前半・金融保険営業から医薬品の営業へ「年齢やブランクの壁を越えられるか不安だった」" },
+    { icon: 2, age: "30代後半", beforeJob: "保険営業", afterJob: "法人営業", beforeIndustry: "保険", afterIndustry: "金融", beforePay: "450万円", afterPay: "520万", title: "30代後半・保険営業から法人営業へ「未経験の領域で通用するか不安だった」" },
+    { icon: 3, age: "40代前半", beforeJob: "証券営業", afterJob: "保険営業", beforeIndustry: "証券", afterIndustry: "保険", beforePay: "380万円", afterPay: "450万", title: "40代前半・証券営業から保険営業へ「専門知識がなくても挑戦できるか不安だった」" },
+    { icon: 4, age: "20代後半", beforeJob: "銀行窓口", afterJob: "金融営業", beforeIndustry: "銀行", afterIndustry: "金融", beforePay: "320万円", afterPay: "400万", title: "20代後半・銀行窓口から金融営業へ「人と話す仕事に移れるか不安だった」" },
+    { icon: 1, age: "30代前半", beforeJob: "生保営業", afterJob: "化粧品の営業", beforeIndustry: "保険", afterIndustry: "化粧品", beforePay: "400万円", afterPay: "480万", title: "30代前半・生保営業から化粧品の営業へ「異業種でも営業としてやっていけるか不安だった」" }
+  ];
+  const rows = (story, next) => `<div class="story-card__rows">
+      <p class="story-card__row"><span>年収：</span><b class="${next ? "pay next" : "pay"}">${next ? story.afterPay : story.beforePay}</b></p>
+      <p class="story-card__row"><span>業種：</span><b>${next ? story.afterIndustry : story.beforeIndustry}</b></p>
+      <p class="story-card__row"><span>職種：</span><b>${next ? story.afterJob : story.beforeJob}</b></p>
+    </div>`;
+  const card = (story) => `<a class="story-card" href="${href}" target="_blank" rel="noopener">
+      <span class="story-card__profile"><span class="story-card__icon">${icons[story.icon]}</span><span class="story-card__facts"><span class="story-card__fact"><small>性別</small><b>女性</b></span><span class="story-card__fact"><small>年齢</small><b>${story.age}</b></span><span class="story-card__fact"><small>居住地</small><b>東京都</b></span></span></span>
+      <span class="story-card__title">${story.title}</span>
+      <span class="story-card__change">
+        <span class="story-card__pill story-card__pill--before">転職前</span>
+        ${rows(story, false)}
+        <img class="story-card__arrow" src="assets/story-arrow.svg" alt="">
+        <span class="story-card__pill story-card__pill--after">転職後</span>
+        ${rows(story, true)}
+      </span>
+    </a>`;
+  return `<section class="story-rail">
+    <div class="story-rail__head"><h2>転職成功事例</h2><p class="story-rail__lead">あなたと似た経験を持つ方の転職体験をチェック！<br>転職先や年収の変化をご紹介します。</p></div>
+    <div class="story-rail__scroller">
+      ${stories.map(card).join("")}
+    </div>
+    <div class="story-rail__dots">${stories.map((_, i) => `<button type="button" class="${i === 0 ? "on" : ""}" aria-label="${i + 1}枚目"></button>`).join("")}</div>
+    <a class="story-rail__more" href="${href}" target="_blank" rel="noopener">経験が近い人の転職事例を探す</a>
+  </section>`;
+}
+function storyPeek() {
+  const href = "https://www.r-agent.com/guide/story/";
+  return `<section class="story-rail story-peek">
+    <div class="story-rail__head"><h2>転職成功事例</h2><p class="story-rail__lead">あなたと似た経験を持つ方の転職体験をチェック！<br>転職先や年収の変化をご紹介します。</p></div>
+    <article class="story-peek__card">
+      <button type="button" class="story-peek__toggle" aria-expanded="false">
+        <span class="story-peek__title">50代前半・金融保険営業から医薬品の営業へ「年齢やブランクの壁を越えられるか不安だった」</span>
+        <span class="story-peek__hint">一部を見る</span>
+      </button>
+      <div class="story-peek__excerpt" hidden>
+        <h3 class="story-peek__q">01 前職で転職を考えたきっかけは？</h3>
+        <p class="story-peek__quote">「年齢やブランクの壁を越えられるか不安だった」</p>
+        <div class="story-peek__body">
+          <p>前職は金融保険営業として、個人のお客さまへ保険や資産形成の提案をしていました。提案そのものにはやりがいがあったのですが、年齢を重ねるなかで、この先も同じやり方で成果を出し続けられるのか不安が残るようになりました。</p>
+          <p>一度現場を離れた期間もあり、ブランクをどう伝えればいいかも気になっていました。それでも人と向き合う仕事は続けたいと思い、転職を意識し始めました。</p>
+        </div>
+        <a class="story-peek__all" href="${href}" target="_blank" rel="noopener">全て見る</a>
+      </div>
+    </article>
+  </section>`;
+}
 function storyBanner() {
+  if (pattern === "d") return storyPeek();
+  if (pattern === "c") return storyRail();
   if (pattern === "b") return examplesBanner();
   return `<div class="salary-banner-frame"><a class="salary-banner" href="https://www.r-agent.com/guide/story/" target="_blank" rel="noopener">
     <span class="salary-banner__heading">
@@ -580,7 +694,7 @@ function topicsBanner() {
   </section></div>`;
 }
 function pathBanner() {
-  if (pattern === "b") return topicsBanner();
+  if (pattern === "b" || pattern === "c" || pattern === "d") return topicsBanner();
   return `<a class="path-banner" href="https://www.r-agent.com/guide/careerpath/financial-insurance-sales/" target="_blank" rel="noopener">
     <span class="path-banner__label">
       <span class="path-banner__topic"><span>金融保険営業</span>が選ぶ</span>
@@ -859,6 +973,37 @@ function viewjob() {
   </main>`;
 }
 document.getElementById("root").innerHTML = (content === "mix" && screen === "job" && mode !== "all") ? viewjob() : serp();
+const storyPeekToggle = document.querySelector(".story-peek__toggle");
+const storyPeekExcerpt = document.querySelector(".story-peek__excerpt");
+if (storyPeekToggle && storyPeekExcerpt) {
+  storyPeekToggle.addEventListener("click", () => {
+    const open = storyPeekToggle.getAttribute("aria-expanded") === "true";
+    storyPeekToggle.setAttribute("aria-expanded", open ? "false" : "true");
+    storyPeekExcerpt.hidden = open;
+    storyPeekToggle.querySelector(".story-peek__hint").textContent = open ? "一部を見る" : "閉じる";
+  });
+}
+const storyScroller = document.querySelector(".story-rail__scroller");
+const storyDots = document.querySelectorAll(".story-rail__dots button");
+if (storyScroller && storyDots.length) {
+  const storyIndex = () => {
+    const card = storyScroller.querySelector(".story-card");
+    const step = card ? card.offsetWidth + 12 : 1;
+    return Math.min(storyDots.length - 1, Math.max(0, Math.round(storyScroller.scrollLeft / step)));
+  };
+  const markStoryDot = () => {
+    const index = storyIndex();
+    storyDots.forEach((dot, i) => dot.classList.toggle("on", i === index));
+  };
+  storyScroller.addEventListener("scroll", markStoryDot, { passive: true });
+  storyDots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      const card = storyScroller.querySelector(".story-card");
+      const step = card ? card.offsetWidth + 12 : 0;
+      storyScroller.scrollTo({ left: step * i, behavior: "smooth" });
+    });
+  });
+}
 const tablist = document.querySelector(".vj-tabs");
 if (tablist) {
   tablist.addEventListener("click", (event) => {

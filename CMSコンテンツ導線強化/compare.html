@@ -41,8 +41,8 @@ function render() {
   const patternBtns = state.mode === "all" || state.screen !== "serp" ? "" : `<div class="seg">
         <button class="${state.pattern === "a" ? "on" : ""}" data-set="pattern" data-val="a">Aパタン</button>
         <button class="${state.pattern === "b" ? "on" : ""}" data-set="pattern" data-val="b">Bパタン</button>
-        <button class="${state.pattern === "c" ? "on" : ""}" data-set="pattern" data-val="c">Cパタン</button>
-        <button class="${state.pattern === "d" ? "on" : ""}" data-set="pattern" data-val="d">Dパタン</button>
+        <button class="${state.pattern === "botsu1" ? "on" : ""}" data-set="pattern" data-val="botsu1">ボツ1</button>
+        <button class="${state.pattern === "botsu2" ? "on" : ""}" data-set="pattern" data-val="botsu2">ボツ2</button>
       </div>`;
   const side = state.mode === "all"
     ? `<a class="tool-link" href="compare.html#company/serp/all">コンテンツ別に戻る</a>`
@@ -88,7 +88,9 @@ document.getElementById("app").addEventListener("click", (e) => {
     if (content === "mix" || content === "company" || content === "story" || content === "career") state.content = "mix";
     if (screen === "serp" || screen === "job") state.screen = screen;
     if (pos && pos !== "top" && pos !== "gap" && pos !== "in") state.pos = pos;
-    if (pattern === "a" || pattern === "b" || pattern === "c" || pattern === "d") state.pattern = pattern;
+    if (pattern === "c") state.pattern = "a";
+    else if (pattern === "d") state.pattern = "b";
+    else if (pattern === "a" || pattern === "b" || pattern === "botsu1" || pattern === "botsu2") state.pattern = pattern;
   }
   render();
 })();

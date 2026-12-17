@@ -432,7 +432,19 @@
     .story-rail__head { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-left: 16px; }
     .story-rail__head::before { content: ""; position: absolute; left: 0; top: 2px; width: 4px; height: 24px; border-radius: 2px; background: #d1d1d1; }
     .story-rail__head h2 { margin: 0; color: #1f3566; font-size: 20px; font-weight: 700; line-height: 1.4; }
+    .story-rail__head h2 em { font-style: normal; color: #1156bd; background: linear-gradient(transparent 64%, #cfe2ff 64%); }
     .story-rail__lead { margin: 0; color: #333; font-size: 14px; font-weight: 400; line-height: 1.6; }
+    .story-find { margin-top: 16px; }
+    .story-find__ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .story-find__card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 4px 10px; border: 1.5px solid #2458a6; border-radius: 14px; background: #fff; color: #1f3566; text-decoration: none; }
+    .story-find__card:hover { text-decoration: none; }
+    .story-find__card svg { display: block; margin-bottom: 4px; }
+    .story-find__card span { font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .story-find__card small { font-size: 11px; font-weight: 500; line-height: 1.3; }
+    .story-find__label { margin: 18px 4px 10px; color: #333; font-size: 16px; font-weight: 700; line-height: 1.4; }
+    .story-find__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .story-find__chip { padding: 8px 14px; border: 1px solid #e6e6e6; border-radius: 10px; background: #fff; color: #1f3566; font-size: 14px; font-weight: 700; line-height: 1.3; text-decoration: none; }
+    .story-find__chip:hover { text-decoration: none; }
     .story-rail__scroller { display: flex; gap: 12px; min-width: 0; margin: 24px -12px 0; padding: 0 12px 8px; overflow-x: auto; scrollbar-width: none; }
     .story-rail__scroller::-webkit-scrollbar { display: none; }
     .story-rail__dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
@@ -468,17 +480,150 @@
     .story-card__arrow { display: block; transform: rotate(-90deg) scaleY(-1); }
     .story-rail__more { display: flex; align-items: center; justify-content: center; width: 280px; height: 56px; margin: 20px auto 0; border-radius: 16px; background: #0066ff; color: #fff; font-size: 16px; font-weight: 700; line-height: 1.5; text-decoration: none; }
     .story-rail__more:hover { text-decoration: none; }
-    .story-peek__card { margin-top: 24px; padding: 16px; border: 1px solid #e5e5e5; border-radius: 16px; background: #fff; box-shadow: 0 2px 6px #0000001f; }
-    .story-peek__toggle { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
-    .story-peek__title { color: #1f3566; font-size: 16px; font-weight: 700; line-height: 1.5; letter-spacing: .32px; }
-    .story-peek__hint { color: #1156bd; font-size: 14px; font-weight: 700; line-height: 1.5; }
-    .story-peek__excerpt { margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e5e5; }
-    .story-peek__q { margin: 0; padding-bottom: 12px; border-bottom: 1px solid #e5e5e5; color: #1f3566; font-size: 18px; font-weight: 700; line-height: 1.5; }
-    .story-peek__quote { margin: 16px 0 0; padding-left: 12px; border-left: 4px solid #d1d1d1; color: #1f3566; font-size: 15px; font-weight: 700; line-height: 1.7; }
-    .story-peek__body { margin-top: 16px; color: #333; font-size: 14px; line-height: 1.8; }
-    .story-peek__body p { margin: 0 0 14px; }
-    .story-peek__all { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; margin-top: 4px; border-radius: 12px; background: #0066ff; color: #fff; font-size: 16px; font-weight: 700; line-height: 1.5; text-decoration: none; }
+    .story-flip { flex: 0 0 310px; width: 310px; perspective: 1200px; }
+    .story-flip__inner { position: relative; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.4, .1, .2, 1); }
+    .story-flip.is-open .story-flip__inner { transform: rotateY(180deg); }
+    .story-flip.is-open .story-card { pointer-events: none; }
+    .story-flip__face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .story-flip .story-card { flex: none; box-sizing: border-box; width: 100%; margin: 0; font: inherit; text-align: left; cursor: pointer; }
+    .story-flip__hint { align-self: flex-end; display: inline-flex; align-items: center; gap: 4px; margin-top: -2px; color: #1156bd; font-size: 11px; font-weight: 700; line-height: 1.2; }
+    .story-flip__hint svg { display: block; flex: none; }
+    .story-flip__back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; padding: 24px 14px 14px; border: 1px solid #e5e5e5; border-radius: 16px; background: #fff; box-shadow: 0 2px 6px #0000001f; overflow: hidden; cursor: pointer; }
+    .story-peek__close { position: absolute; top: 8px; right: 12px; z-index: 1; padding: 0; border: 0; background: transparent; color: #8c8c8c; font-size: 22px; line-height: 1; cursor: pointer; }
+    .story-peek__body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+    .story-peek__label { margin: 0 0 4px; color: #8c8c8c; font-size: 11px; font-weight: 700; line-height: 1.3; }
+    .story-peek__summary { margin: 0; padding: 8px 10px; border-radius: 10px; background: #f5f6fa; list-style: none; color: #333; font-size: 11.5px; line-height: 1.55; }
+    .story-peek__summary li { position: relative; padding-left: 10px; }
+    .story-peek__summary li::before { content: "・"; position: absolute; left: 0; top: 0; }
+    .story-peek__tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .story-peek__tag { padding: 4px 8px; border-radius: 6px; background: #eef2ff; color: #1f3566; font-size: 11px; font-weight: 700; line-height: 1.3; }
+    .story-peek__report-head { position: relative; margin: 0 0 6px; padding-left: 10px; color: #1f3566; font-size: 13px; font-weight: 700; line-height: 1.3; }
+    .story-peek__report-head::before { content: ""; position: absolute; left: 0; top: 1px; bottom: 1px; width: 3px; border-radius: 2px; background: #1156bd; }
+    .story-peek__report { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .story-peek__stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 6px; border-radius: 10px; background: #f5f6fa; text-align: center; }
+    .story-peek__stat-icon { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .story-peek__stat-text { min-width: 0; }
+    .story-peek__stat-text small { display: block; color: #8c8c8c; font-size: 9.5px; line-height: 1.25; }
+    .story-peek__stat-text b { display: block; color: #1f3566; font-size: 14px; font-weight: 700; line-height: 1.25; }
+    .story-peek__all { flex: none; display: flex; align-items: center; justify-content: center; width: 100%; height: 42px; margin-top: auto; border-radius: 12px; background: #0066ff; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.5; text-decoration: none; }
     .story-peek__all:hover { text-decoration: none; }
+    .career-section { min-width: 0; margin: 0 -8px; padding: 32px 16px 36px; background: #f0f3ff; }
+    .career-section__head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .career-section__eyebrow { margin: 0; color: #1156bd; font-size: 13px; font-weight: 700; line-height: 1.5; }
+    .career-section__title { margin: 0; color: #1f3566; font-size: 24px; font-weight: 700; line-height: 1.35; letter-spacing: .02em; }
+    .career-section__title span { color: #1156bd; }
+    .career-tree { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+    .career-tree__row { position: relative; display: flex; align-items: stretch; }
+    .career-tree__row::before { content: ""; position: absolute; left: 24px; top: 0; bottom: -14px; width: 3px; background: #0c85f0; z-index: 0; }
+    .career-tree__row:first-child::before { top: 20px; }
+    .career-tree__row:last-child::before { bottom: 50%; }
+    .career-tree__rail { position: relative; flex: none; width: 66px; display: flex; align-items: center; }
+    .career-tree__rail::after { content: ""; position: absolute; left: 48px; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: #0c85f0; z-index: 1; }
+    .career-tree__user { position: absolute; left: 5.5px; top: 2px; width: 40px; height: 40px; border-radius: 50%; background: #0c85f0; z-index: 2; overflow: hidden; }
+    .career-tree__user img { position: absolute; left: 8.5px; top: 7.5px; display: block; }
+    .career-tree__badge { position: relative; z-index: 2; width: 50px; padding: 4px 2px; border: 1px solid #fff; border-radius: 4px; background: #0c85f0; text-align: center; box-sizing: border-box; }
+    .career-tree__badge-label { display: block; color: #ccd9ff; font-size: 9px; font-weight: 700; line-height: 1.1; }
+    .career-tree__badge-num { display: inline-flex; align-items: baseline; justify-content: center; color: #fff; font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.1; }
+    .career-tree__badge-num small { font-family: inherit; font-size: 9px; font-weight: 700; margin-left: 1px; }
+    .career-tree__card { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid #e5e5e5; border-radius: 12px; background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, .85) 100%); box-shadow: 0 2px 6px #00000014; color: inherit; text-decoration: none; }
+    .career-tree__card:hover { text-decoration: none; }
+    .career-tree__head { display: flex; align-items: center; gap: 12px; }
+    .career-tree__rank { position: relative; flex: none; width: 37px; height: 37px; border-radius: 21px 2.6px 21px 21px; background: #0038c4; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .career-tree__rank-bg1 { position: absolute; bottom: -1.2px; right: -0.32px; display: block; }
+    .career-tree__rank-bg2 { position: absolute; left: 0; top: 0; display: block; transform: rotate(180deg); }
+    .career-tree__rank span { position: relative; z-index: 1; color: #fff; font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 1.2px; line-height: 1; }
+    .career-tree__job { color: #0038c4; font-size: 16px; font-weight: 700; line-height: 1.4; }
+    .career-tree__metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .career-tree__metric { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 6px; border-radius: 8px; background: #f0f3ff; }
+    .career-tree__label { color: #1f3566; font-size: 12px; font-weight: 400; line-height: 1.25; white-space: nowrap; }
+    .career-tree__val { display: inline-flex; align-items: baseline; color: #081c4d; line-height: 1.1; white-space: nowrap; }
+    .career-tree__val b { font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif; font-size: 21px; font-weight: 700; letter-spacing: .5px; }
+    .career-tree__val .tilde { font-size: 13px; font-weight: 700; margin: 0 1px; }
+    .career-tree__val .pct { font-size: 15px; font-weight: 700; margin-left: 1px; }
+    .career-tree__val .plus { font-size: 18px; font-weight: 700; margin-right: 1px; }
+    .career-tree__val .unit { font-size: 13px; font-weight: 700; margin-left: 1px; }
+    .career-section__more { display: flex; align-items: center; justify-content: center; width: 280px; height: 56px; margin: 20px auto 0; border-radius: 16px; background: #0066ff; color: #fff; font-size: 16px; font-weight: 700; line-height: 1.5; text-decoration: none; }
+    .career-section__more:hover { text-decoration: none; }
+    .career-dx__head { text-align: center; }
+    .career-dx__title { margin: 0; line-height: 0; }
+    .career-dx__logo { display: block; width: 300px; max-width: 100%; height: auto; margin: 0 auto; }
+    .career-dx__profile { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+    .career-dx__avatar { position: relative; flex: none; width: 50px; display: flex; justify-content: center; }
+    .career-dx__avatar::after { content: ""; position: absolute; left: 24px; bottom: -10px; width: 3px; height: 10px; background: #0c85f0; }
+    .career-dx__avatar-icon { position: relative; width: 44px; height: 44px; border-radius: 50%; background: #0c85f0; overflow: hidden; }
+    .career-dx__avatar-icon img { position: absolute; left: 10.5px; top: 9.5px; display: block; }
+    .career-dx__who { margin: 0; color: #1f3566; font-size: 16px; font-weight: 700; line-height: 1.3; text-decoration: underline; text-underline-offset: 5px; }
+    .career-dx__who b { font-size: 24px; font-weight: 700; }
+    .career-dx .career-tree { gap: 8px; margin-top: 8px; }
+    .career-dx .career-tree__row::before { bottom: -8px; }
+    .career-dx .career-tree__row:first-child::before { top: 0; }
+    .career-dx .career-tree__row:last-child::before { bottom: 50%; }
+    .career-dx .career-tree__card { padding: 10px 12px; gap: 8px; }
+    .career-dx .career-tree__rank { width: 30px; height: 30px; }
+    .career-dx .career-tree__rank span { font-size: 14px; }
+    .career-dx .career-tree__job { font-size: 15px; }
+    .career-dx .career-tree__metric { padding: 6px 4px; gap: 2px; }
+    .career-dx .career-tree__label { font-size: 11px; }
+    .career-dx .career-tree__val b { font-size: 18px; }
+    .career-dx__lead { position: relative; display: inline-block; margin: 26px auto 0; padding: 0 22px; color: #1f3566; font-size: 20px; font-weight: 700; line-height: 1.5; text-align: center; }
+    .career-dx__lead-wrap { text-align: center; }
+    .career-dx__lead::before, .career-dx__lead::after { content: ""; position: absolute; top: 50%; width: 3px; height: 34px; border-radius: 2px; background: #0c85f0; }
+    .career-dx__lead::before { left: 4px; transform: translateY(-50%) rotate(-20deg); }
+    .career-dx__lead::after { right: 4px; transform: translateY(-50%) rotate(20deg); }
+    .career-dx__lead em { font-style: normal; color: #0056d6; background: linear-gradient(transparent 66%, #cfe2ff 66%); padding: 0 2px; }
+    .career-dx__form { margin-top: 16px; padding: 16px 16px 14px; border-radius: 12px; background: #fff; box-shadow: 0 2px 6px #00000014; }
+    .career-dx__field + .career-dx__field { margin-top: 14px; }
+    .career-dx__field span { display: block; margin-bottom: 6px; color: #666; font-size: 12px; line-height: 1.4; }
+    .career-dx__field select { width: 100%; height: 44px; padding: 0 36px 0 12px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%238c8c8c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center / 12px 8px no-repeat; color: #8c8c8c; font: inherit; font-size: 14px; appearance: none; }
+    .career-dx__start { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 48px; margin-top: 16px; padding: 0; border: 0; border-radius: 8px; background: #f15a24; color: #fff; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.4; text-decoration: none; cursor: pointer; }
+    .career-dx__start:hover { text-decoration: none; }
+    .career-dx__note { margin: 10px 0 0; color: #8c8c8c; font-size: 11px; line-height: 1.5; text-align: center; }
+    .career-dx__fine { margin: 14px 0 0; color: #8c8c8c; font-size: 10px; line-height: 1.6; }
+    .career-rail .career-section__head { position: relative; }
+    .career-rail .career-section__head::after { content: ""; position: absolute; left: 165px; bottom: -14px; width: 3px; height: 14px; background: #0c85f0; z-index: 1; }
+    .career-rail__scroller { min-width: 0; margin: 12px -16px 0; padding: 0 16px 8px; overflow-x: auto; scrollbar-width: none; }
+    .career-rail__scroller::-webkit-scrollbar { display: none; }
+    .career-rail__track { position: relative; display: flex; gap: 12px; width: max-content; }
+    .career-rail__track::before { content: ""; position: absolute; left: 165px; right: 165px; top: 0; height: 3px; background: #0c85f0; }
+    .career-rail__dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+    .career-rail__dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #c5cee6; cursor: pointer; }
+    .career-rail__dots button.on { background: #1f3566; }
+    .career-slide-wrap { position: relative; flex: 0 0 332px; width: 332px; padding-top: 12px; }
+    .career-slide-wrap::before { content: ""; position: absolute; left: 50%; top: 0; width: 3px; height: 14px; transform: translateX(-50%); background: #0c85f0; z-index: 1; }
+    .career-slide { width: 100%; display: flex; flex-direction: column; border: 1px solid #e5e5e5; border-radius: 16px; background: #fff; box-shadow: 0 2px 6px #0000001f; overflow: hidden; color: inherit; text-decoration: none; }
+    .career-slide:hover { text-decoration: none; }
+    .career-slide__top { padding: 14px 12px 14px 10px; background: #f0f3ff; }
+    .career-slide__top .career-tree__row::before { display: none; }
+    .career-slide__top .career-tree__rail { width: 58px; }
+    .career-slide__top .career-tree__rail::after { left: 46px; }
+    .career-slide__top .career-tree__user { left: 4.5px; top: 0; width: 38px; height: 38px; }
+    .career-slide__top .career-tree__user img { left: 7.5px; top: 6.5px; }
+    .career-slide__top .career-tree__badge { width: 47px; }
+    .career-slide__top .career-tree__card { padding: 12px; gap: 10px; }
+    .career-slide__top .career-tree__job { font-size: 15px; }
+    .career-slide__top .career-tree__metric { padding: 8px 4px; }
+    .career-slide__top .career-tree__label { font-size: 11px; }
+    .career-slide__top .career-tree__val b { font-size: 19px; }
+    .career-slide__body { padding: 14px 12px 16px; background: #fff; }
+    .career-slide__subhead { display: flex; align-items: center; gap: 6px; margin: 0; color: #1f3566; font-size: 14px; font-weight: 700; line-height: 1.4; }
+    .career-slide__summary { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 10px 12px; border-left: 3px solid #1156bd; border-radius: 0 6px 6px 0; background: #f5f8ff; }
+    .career-slide__summary-label { color: #1f3566; font-size: 11px; font-weight: 700; }
+    .career-slide__summary-val { display: inline-flex; align-items: baseline; gap: 3px; color: #1f3566; font-size: 11px; font-weight: 700; }
+    .career-slide__summary-val b { color: #0066ff; font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif; font-size: 24px; font-weight: 700; line-height: 1; }
+    .career-slide__table { margin-top: 10px; }
+    .career-slide__thead { display: grid; grid-template-columns: 82px 1fr 1fr; gap: 6px; padding: 6px 0; border-bottom: 1px solid #e5e5e5; font-size: 10px; font-weight: 700; text-align: center; }
+    .career-slide__thead span:first-child { color: #666; font-weight: 400; }
+    .career-slide__thead .up { color: #1156bd; }
+    .career-slide__thead .down { color: #c84b11; }
+    .career-slide__tr { display: grid; grid-template-columns: 82px 1fr 1fr; gap: 6px; align-items: center; padding: 8px 0; border-bottom: 1px solid #efefef; }
+    .career-slide__tr:last-child { border-bottom: 0; padding-bottom: 0; }
+    .career-slide__band { color: #333; font-size: 11px; font-weight: 500; text-align: center; white-space: nowrap; }
+    .career-slide__pill { display: flex; align-items: baseline; justify-content: center; gap: 2px; padding: 8px 4px; border-radius: 6px; font-weight: 700; white-space: nowrap; }
+    .career-slide__pill b { font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; line-height: 1; }
+    .career-slide__pill small { font-size: 10px; font-weight: 700; }
+    .career-slide__pill--up { background: #edf3ff; color: #1156bd; }
+    .career-slide__pill--down { background: #fff4ec; color: #c84b11; }
+    .career-slide__cta { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 40px; margin-top: 14px; border: 1.5px solid #2667ff; border-radius: 999px; background: #fff; color: #2667ff; font-size: 13px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -489,7 +634,8 @@ const mode = q.get("mode") === "all" ? "all" : "content";
 const content = q.get("content") || "mix";
 const screen = q.get("screen") === "job" ? "job" : "serp";
 const pos = q.get("pos") || "all";
-const pattern = q.get("pattern") === "b" || q.get("pattern") === "c" || q.get("pattern") === "d" ? q.get("pattern") : "a";
+const rawPattern = q.get("pattern") === "c" ? "a" : q.get("pattern") === "d" ? "b" : q.get("pattern");
+const pattern = rawPattern === "b" || rawPattern === "botsu1" || rawPattern === "botsu2" ? rawPattern : "a";
 const show = (kind, place) => {
   if (mode === "all") return true;
   if (content === "mix" || content === "career") {
@@ -601,7 +747,7 @@ function examplesBanner() {
     <a class="examples__more" href="${href}" target="_blank" rel="noopener">転職成功事例をもっと見る<span class="example__chevron" aria-hidden="true"></span></a>
   </section></div>`;
 }
-function storyRail() {
+function storyRail(peek) {
   const href = "https://www.r-agent.com/guide/story/";
   const icons = {
     1: `<img class="story-card__bg" src="assets/story-icon-bg-1.svg" alt=""><img class="story-card__art story-card__art--1" src="assets/story-icon-1.svg" alt="">`,
@@ -610,19 +756,18 @@ function storyRail() {
     4: `<img class="story-card__bg" src="assets/story-icon-bg-4.svg" alt=""><img class="story-card__art story-card__art--4" src="assets/story-icon-4.svg" alt="">`
   };
   const stories = [
-    { icon: 1, age: "50代前半", beforeJob: "金融保険営業", afterJob: "医薬品の営業", beforeIndustry: "金融", afterIndustry: "医薬品", beforePay: "520万円", afterPay: "610万", title: "50代前半・金融保険営業から医薬品の営業へ「年齢やブランクの壁を越えられるか不安だった」" },
-    { icon: 2, age: "30代後半", beforeJob: "保険営業", afterJob: "法人営業", beforeIndustry: "保険", afterIndustry: "金融", beforePay: "450万円", afterPay: "520万", title: "30代後半・保険営業から法人営業へ「未経験の領域で通用するか不安だった」" },
-    { icon: 3, age: "40代前半", beforeJob: "証券営業", afterJob: "保険営業", beforeIndustry: "証券", afterIndustry: "保険", beforePay: "380万円", afterPay: "450万", title: "40代前半・証券営業から保険営業へ「専門知識がなくても挑戦できるか不安だった」" },
-    { icon: 4, age: "20代後半", beforeJob: "銀行窓口", afterJob: "金融営業", beforeIndustry: "銀行", afterIndustry: "金融", beforePay: "320万円", afterPay: "400万", title: "20代後半・銀行窓口から金融営業へ「人と話す仕事に移れるか不安だった」" },
-    { icon: 1, age: "30代前半", beforeJob: "生保営業", afterJob: "化粧品の営業", beforeIndustry: "保険", afterIndustry: "化粧品", beforePay: "400万円", afterPay: "480万", title: "30代前半・生保営業から化粧品の営業へ「異業種でも営業としてやっていけるか不安だった」" }
+    { icon: 1, age: "50代前半", beforeJob: "金融保険営業", afterJob: "医薬品の営業", beforeIndustry: "金融", afterIndustry: "医薬品", beforePay: "520万円", afterPay: "610万", title: "50代前半・金融保険営業から医薬品の営業へ「年齢やブランクの壁を越えられるか不安だった」", summary: ["個人・法人向けの保険・資産形成の提案営業", "既存顧客のフォローと紹介経由での新規開拓", "エリア担当として年間契約目標の達成を継続"], needs: ["初転職", "職場環境の改善", "会社の将来性"], report: { period: "約2ヶ月", applied: "33社", interviewed: "4社", offered: "1社" } },
+    { icon: 2, age: "30代後半", beforeJob: "保険営業", afterJob: "法人営業", beforeIndustry: "保険", afterIndustry: "金融", beforePay: "450万円", afterPay: "520万", title: "30代後半・保険営業から法人営業へ「未経験の領域で通用するか不安だった」", summary: ["個人向け生命保険のコンサルティング営業", "ライフプラン設計と契約後のフォロー対応", "紹介営業を中心に月間トップ層の実績を維持"], needs: ["法人営業に挑戦", "年収アップ", "働き方改善"], report: { period: "約3ヶ月", applied: "24社", interviewed: "5社", offered: "2社" } },
+    { icon: 3, age: "40代前半", beforeJob: "証券営業", afterJob: "保険営業", beforeIndustry: "証券", afterIndustry: "保険", beforePay: "380万円", afterPay: "450万", title: "40代前半・証券営業から保険営業へ「専門知識がなくても挑戦できるか不安だった」", summary: ["リテール向け金融商品・投資信託の提案営業", "資産運用セミナーの運営と個別相談対応", "既存顧客のポートフォリオ見直しを担当"], needs: ["専門性の拡大", "働き方改善", "年収アップ"], report: { period: "約2ヶ月", applied: "18社", interviewed: "4社", offered: "1社" } },
+    { icon: 4, age: "20代後半", beforeJob: "銀行窓口", afterJob: "金融営業", beforeIndustry: "銀行", afterIndustry: "金融", beforePay: "320万円", afterPay: "400万", title: "20代後半・銀行窓口から金融営業へ「人と話す仕事に移れるか不安だった」", summary: ["支店窓口での預金・為替手続きと資産相談", "来店客へのNISA・保険商品の初期提案", "事務改善と新人スタッフのOJTを担当"], needs: ["キャリアアップ", "営業に挑戦", "年収アップ"], report: { period: "約1.5ヶ月", applied: "20社", interviewed: "6社", offered: "2社" } },
+    { icon: 1, age: "30代前半", beforeJob: "生保営業", afterJob: "化粧品の営業", beforeIndustry: "保険", afterIndustry: "化粧品", beforePay: "400万円", afterPay: "480万", title: "30代前半・生保営業から化粧品の営業へ「異業種でも営業としてやっていけるか不安だった」", summary: ["職域・個人向けの生命保険提案と契約管理", "顧客ニーズのヒアリングと長期フォロー", "チーム内での営業ロープレ・育成サポート"], needs: ["異業種挑戦", "職場環境改善", "会社の将来性"], report: { period: "約2.5ヶ月", applied: "28社", interviewed: "5社", offered: "1社" } }
   ];
   const rows = (story, next) => `<div class="story-card__rows">
       <p class="story-card__row"><span>年収：</span><b class="${next ? "pay next" : "pay"}">${next ? story.afterPay : story.beforePay}</b></p>
       <p class="story-card__row"><span>業種：</span><b>${next ? story.afterIndustry : story.beforeIndustry}</b></p>
       <p class="story-card__row"><span>職種：</span><b>${next ? story.afterJob : story.beforeJob}</b></p>
     </div>`;
-  const card = (story) => `<a class="story-card" href="${href}" target="_blank" rel="noopener">
-      <span class="story-card__profile"><span class="story-card__icon">${icons[story.icon]}</span><span class="story-card__facts"><span class="story-card__fact"><small>性別</small><b>女性</b></span><span class="story-card__fact"><small>年齢</small><b>${story.age}</b></span><span class="story-card__fact"><small>居住地</small><b>東京都</b></span></span></span>
+  const cardInner = (story) => `<span class="story-card__profile"><span class="story-card__icon">${icons[story.icon]}</span><span class="story-card__facts"><span class="story-card__fact"><small>性別</small><b>女性</b></span><span class="story-card__fact"><small>年齢</small><b>${story.age}</b></span><span class="story-card__fact"><small>居住地</small><b>東京都</b></span></span></span>
       <span class="story-card__title">${story.title}</span>
       <span class="story-card__change">
         <span class="story-card__pill story-card__pill--before">転職前</span>
@@ -630,42 +775,72 @@ function storyRail() {
         <img class="story-card__arrow" src="assets/story-arrow.svg" alt="">
         <span class="story-card__pill story-card__pill--after">転職後</span>
         ${rows(story, true)}
-      </span>
-    </a>`;
-  return `<section class="story-rail">
-    <div class="story-rail__head"><h2>転職成功事例</h2><p class="story-rail__lead">あなたと似た経験を持つ方の転職体験をチェック！<br>転職先や年収の変化をご紹介します。</p></div>
+      </span>`;
+  const reportIcons = {
+    period: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3.5" width="12" height="10.5" rx="1.5" stroke="#1f3566" stroke-width="1.2"/><path d="M2 6.5H14M5 2V4.5M11 2V4.5" stroke="#1f3566" stroke-width="1.2" stroke-linecap="round"/><rect x="4" y="8" width="8" height="4" rx=".5" fill="#9bc7ff"/></svg>`,
+    applied: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="8" height="10.5" rx="1" stroke="#1f3566" stroke-width="1.2"/><path d="M8.5 6.5L14 3.5L11.5 10L8.5 6.5Z" fill="#9bc7ff" stroke="#1f3566" stroke-width="1.1" stroke-linejoin="round"/></svg>`,
+    interviewed: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6" cy="4.5" r="1.8" stroke="#1f3566" stroke-width="1.2"/><path d="M3 10.5V8.5C3 7.7 3.7 7 4.5 7H11.5C12.3 7 13 7.7 13 8.5V10.5" stroke="#1f3566" stroke-width="1.2"/><rect x="2" y="10.5" width="12" height="2" rx=".5" fill="#9bc7ff" stroke="#1f3566" stroke-width="1.1"/></svg>`,
+    offered: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6L8 2.5L13.5 6V13C13.5 13.6 13.1 14 12.5 14H3.5C2.9 14 2.5 13.6 2.5 13V6Z" stroke="#1f3566" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 10.5L6.2 8.8C5.7 8.3 5.7 7.5 6.2 7C6.7 6.5 7.5 6.5 8 7C8.5 6.5 9.3 6.5 9.8 7C10.3 7.5 10.3 8.3 9.8 8.8L8 10.5Z" fill="#9bc7ff" stroke="#1f3566" stroke-width="1"/></svg>`
+  };
+  const flipHint = `<span class="story-flip__hint"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 6.5A5.5 5.5 0 1 0 11.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13.5 3.5V6.8H10.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>タップでめくる</span>`;
+  const card = (story) => peek
+    ? `<div class="story-flip"><div class="story-flip__inner">
+        <button type="button" class="story-card story-flip__face" aria-expanded="false">${cardInner(story)}${flipHint}</button>
+        <div class="story-flip__face story-flip__back">
+          <button type="button" class="story-peek__close" aria-label="閉じる">×</button>
+          <div class="story-peek__body">
+            <div>
+              <p class="story-peek__label">職務概要</p>
+              <ul class="story-peek__summary">${story.summary.map((s) => `<li>${s}</li>`).join("")}</ul>
+            </div>
+            <div>
+              <p class="story-peek__label">ニーズ</p>
+              <div class="story-peek__tags">${story.needs.map((n) => `<span class="story-peek__tag">${n}</span>`).join("")}</div>
+            </div>
+            <div>
+              <p class="story-peek__report-head">転職活動レポート</p>
+              <div class="story-peek__report">
+                <div class="story-peek__stat"><span class="story-peek__stat-icon">${reportIcons.period}</span><span class="story-peek__stat-text"><small>活動期間</small><b>${story.report.period}</b></span></div>
+                <div class="story-peek__stat"><span class="story-peek__stat-icon">${reportIcons.applied}</span><span class="story-peek__stat-text"><small>求人応募社数</small><b>${story.report.applied}</b></span></div>
+                <div class="story-peek__stat"><span class="story-peek__stat-icon">${reportIcons.interviewed}</span><span class="story-peek__stat-text"><small>面接企業数</small><b>${story.report.interviewed}</b></span></div>
+                <div class="story-peek__stat"><span class="story-peek__stat-icon">${reportIcons.offered}</span><span class="story-peek__stat-text"><small>内定社数</small><b>${story.report.offered}</b></span></div>
+              </div>
+            </div>
+          </div>
+          <a class="story-peek__all" href="${href}" target="_blank" rel="noopener">全て見る</a>
+        </div>
+      </div></div>`
+    : `<a class="story-card" href="${href}" target="_blank" rel="noopener">${cardInner(story)}</a>`;
+  const more = `<a class="story-rail__more" href="${href}" target="_blank" rel="noopener">経験が近い人の転職事例を探す</a>`;
+  const lead = pattern === "b" ? "" : `<p class="story-rail__lead">あなたと似た経験を持つ方の転職体験をチェック！<br>転職先や年収の変化をご紹介します。</p>`;
+  const findIcon = {
+    age: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="6" y="4" width="16" height="20" rx="2" stroke="#3d5f8a" stroke-width="1.6"/><circle cx="14" cy="11" r="2.2" stroke="#3d5f8a" stroke-width="1.4"/><path d="M10 18.5c.6-1.6 2-2.4 4-2.4s3.4.8 4 2.4" stroke="#3d5f8a" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+    job: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="4" y="10" width="20" height="13" rx="2" stroke="#3d5f8a" stroke-width="1.6"/><path d="M11 10V8.5A2.5 2.5 0 0 1 13.5 6h1A2.5 2.5 0 0 1 17 8.5V10M4 15.5h20" stroke="#3d5f8a" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+    pay: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M9 12.5c0-3.6 2-6.5 5-6.5s5 2.9 5 6.5V20a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 9 20v-7.5z" stroke="#3d5f8a" stroke-width="1.6"/><path d="M12 11h4M14 9.2v6.2M12.2 13.2h3.6" stroke="#3d5f8a" stroke-width="1.4" stroke-linecap="round"/></svg>`
+  };
+  const findCard = (icon, label) => `<a class="story-find__card" href="${href}" target="_blank" rel="noopener">${icon}<span>${label}</span><small>から探す</small></a>`;
+  const findChips = ["20代", "30代", "40代", "営業", "IT", "リモートワーク", "初転職", "異業種・職種挑戦"];
+  const finder = pattern === "b" ? `<div class="story-find">
+      <div class="story-find__ways">${findCard(findIcon.age, "年代")}${findCard(findIcon.job, "職種")}${findCard(findIcon.pay, "年収")}</div>
+      <p class="story-find__label">カテゴリから探す</p>
+      <div class="story-find__chips">${findChips.map((label) => `<a class="story-find__chip" href="${href}" target="_blank" rel="noopener">${label}</a>`).join("")}</div>
+    </div>` : "";
+  return `<section class="story-rail${peek ? " story-peek" : ""}">
+    <div class="story-rail__head"><h2><em>金融・保険営業</em>の転職成功事例</h2>${lead}</div>
+    ${finder}
     <div class="story-rail__scroller">
       ${stories.map(card).join("")}
     </div>
     <div class="story-rail__dots">${stories.map((_, i) => `<button type="button" class="${i === 0 ? "on" : ""}" aria-label="${i + 1}枚目"></button>`).join("")}</div>
-    <a class="story-rail__more" href="${href}" target="_blank" rel="noopener">経験が近い人の転職事例を探す</a>
+    ${more}
   </section>`;
 }
 function storyPeek() {
-  const href = "https://www.r-agent.com/guide/story/";
-  return `<section class="story-rail story-peek">
-    <div class="story-rail__head"><h2>転職成功事例</h2><p class="story-rail__lead">あなたと似た経験を持つ方の転職体験をチェック！<br>転職先や年収の変化をご紹介します。</p></div>
-    <article class="story-peek__card">
-      <button type="button" class="story-peek__toggle" aria-expanded="false">
-        <span class="story-peek__title">50代前半・金融保険営業から医薬品の営業へ「年齢やブランクの壁を越えられるか不安だった」</span>
-        <span class="story-peek__hint">一部を見る</span>
-      </button>
-      <div class="story-peek__excerpt" hidden>
-        <h3 class="story-peek__q">01 前職で転職を考えたきっかけは？</h3>
-        <p class="story-peek__quote">「年齢やブランクの壁を越えられるか不安だった」</p>
-        <div class="story-peek__body">
-          <p>前職は金融保険営業として、個人のお客さまへ保険や資産形成の提案をしていました。提案そのものにはやりがいがあったのですが、年齢を重ねるなかで、この先も同じやり方で成果を出し続けられるのか不安が残るようになりました。</p>
-          <p>一度現場を離れた期間もあり、ブランクをどう伝えればいいかも気になっていました。それでも人と向き合う仕事は続けたいと思い、転職を意識し始めました。</p>
-        </div>
-        <a class="story-peek__all" href="${href}" target="_blank" rel="noopener">全て見る</a>
-      </div>
-    </article>
-  </section>`;
+  return storyRail(true);
 }
 function storyBanner() {
-  if (pattern === "d") return storyPeek();
-  if (pattern === "c") return storyRail();
-  if (pattern === "b") return examplesBanner();
+  if (pattern === "a" || pattern === "b") return storyPeek();
+  if (pattern === "botsu2") return examplesBanner();
   return `<div class="salary-banner-frame"><a class="salary-banner" href="https://www.r-agent.com/guide/story/" target="_blank" rel="noopener">
     <span class="salary-banner__heading">
       <span class="salary-banner__category"><span>金融保険営業</span>の</span>
@@ -693,8 +868,170 @@ function topicsBanner() {
     </ul>
   </section></div>`;
 }
+function careerRail() {
+  const baseHref = "https://www.r-agent.com/guide/careerpath/financial-insurance-sales/";
+  const paths = [
+    {
+      rank: "01", job: "金融・保険営業", rate: "24.6", passMin: "55", passMax: "65", gain: "68", upPct: "60",
+      href: `${baseHref}?career=financial-insurance-sales`,
+      rows: [
+        { band: "400万円未満", up: "+118", down: "-37" },
+        { band: "400〜599万円", up: "+68", down: "-60" },
+        { band: "600万円以上", up: "+69", down: "-152" },
+      ],
+    },
+    {
+      rank: "02", job: "IT・SaaS営業", rate: "18.2", passMin: "60", passMax: "70", gain: "58", upPct: "73",
+      href: `${baseHref}?career=it-saas-sales`,
+      rows: [
+        { band: "400万円未満", up: "+106", down: "-44" },
+        { band: "400〜599万円", up: "+58", down: "-47" },
+        { band: "600万円以上", up: "+22", down: "-128" },
+      ],
+    },
+    {
+      rank: "03", job: "メーカー・法人営業", rate: "14.5", passMin: "50", passMax: "60", gain: "50", upPct: "69",
+      href: `${baseHref}?career=maker-sales`,
+      rows: [
+        { band: "400万円未満", up: "+102", down: "-19" },
+        { band: "400〜599万円", up: "+50", down: "-48" },
+        { band: "600万円以上", up: "+50", down: "-131" },
+      ],
+    },
+    {
+      rank: "04", job: "コンサルタント", rate: "9.8", passMin: "40", passMax: "50", gain: "87", upPct: "66",
+      href: `${baseHref}?career=consultant`,
+      rows: [
+        { band: "400万円未満", up: "+106", down: "-29" },
+        { band: "400〜599万円", up: "+87", down: "-45" },
+        { band: "600万円以上", up: "+100", down: "-150" },
+      ],
+    },
+    {
+      rank: "05", job: "企画職", rate: "7.1", passMin: "35", passMax: "45", gain: "52", upPct: "60",
+      href: `${baseHref}?career=planning`,
+      rows: [
+        { band: "400万円未満", up: "+102", down: "—" },
+        { band: "400〜599万円", up: "+52", down: "-50" },
+        { band: "600万円以上", up: "+60", down: "-129" },
+      ],
+    },
+  ];
+  const chartIcon = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="9" width="3" height="5" rx=".5" fill="#1156bd"/><rect x="6.5" y="6" width="3" height="8" rx=".5" fill="#1156bd"/><rect x="11" y="3" width="3" height="11" rx=".5" fill="#1156bd"/><path d="M2 7L6.5 4L11 1.5" stroke="#0c85f0" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+  const slide = (item) => `<div class="career-slide-wrap"><a class="career-slide" href="${item.href}" target="_blank" rel="noopener">
+    <div class="career-slide__top">
+      <div class="career-tree__row">
+        <div class="career-tree__rail">
+          <div class="career-tree__badge">
+            <span class="career-tree__badge-label">転職割合</span>
+            <span class="career-tree__badge-num">${item.rate}<small>%</small></span>
+          </div>
+        </div>
+        <div class="career-tree__card">
+          <div class="career-tree__head">
+            <div class="career-tree__rank">
+              <img class="career-tree__rank-bg1" src="assets/career-rank-bg1.svg" alt="">
+              <img class="career-tree__rank-bg2" src="assets/career-rank-bg2.svg" alt="">
+              <span>${item.rank}</span>
+            </div>
+            <span class="career-tree__job">${item.job}</span>
+          </div>
+          <div class="career-tree__metrics">
+            <div class="career-tree__metric">
+              <span class="career-tree__label">書類通過率</span>
+              <span class="career-tree__val"><b>${item.passMin}</b><span class="tilde">〜</span><b>${item.passMax}</b><span class="pct">%</span></span>
+            </div>
+            <div class="career-tree__metric">
+              <span class="career-tree__label">増収額の中央値</span>
+              <span class="career-tree__val"><span class="plus">+</span><b>${item.gain}</b><span class="unit">万円</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="career-slide__body">
+      <h3 class="career-slide__subhead">${chartIcon}<span>転職前後の年収変化</span></h3>
+      <div class="career-slide__summary">
+        <span class="career-slide__summary-label">転職前後の年収比較で</span>
+        <span class="career-slide__summary-val"><b>${item.upPct}%</b><span>が増収</span></span>
+      </div>
+      <div class="career-slide__table">
+        <div class="career-slide__thead"><span>転職前年収</span><span class="up">↗ 増収群</span><span class="down">↘ 減収群</span></div>
+        ${item.rows.map((r) => `<div class="career-slide__tr"><span class="career-slide__band">${r.band}</span><span class="career-slide__pill career-slide__pill--up"><b>${r.up}</b><small>万円</small></span><span class="career-slide__pill career-slide__pill--down"><b>${r.down}</b>${r.down === "—" ? "" : "<small>万円</small>"}</span></div>`).join("")}
+      </div>
+      <span class="career-slide__cta">このキャリアパスを見る <span aria-hidden="true">›</span></span>
+    </div>
+  </a></div>`;
+  return `<section class="career-section career-rail">
+    <div class="career-section__head">
+      <p class="career-section__eyebrow">転職先・求人例を紹介</p>
+      <h2 class="career-section__title"><span>金融・保険営業</span>の<br>キャリアパス</h2>
+    </div>
+    <div class="career-rail__scroller"><div class="career-rail__track">${paths.map(slide).join("")}</div></div>
+    <div class="career-rail__dots">${paths.map((_, i) => `<button type="button" class="${i === 0 ? "on" : ""}" aria-label="${i + 1}枚目"></button>`).join("")}</div>
+    <a class="career-section__more" href="${baseHref}" target="_blank" rel="noopener">キャリアパスをもっと見る</a>
+  </section>`;
+}
+function careerDiagnosis() {
+  const href = "https://www.r-agent.com/guide/careerpath/financial-insurance-sales/";
+  const paths = [
+    { rank: "01", job: "金融・保険営業", rate: "13.7", passMin: "70", passMax: "80", gain: "82", href: `${href}?career=financial-insurance-sales` },
+    { rank: "02", job: "IT・通信製品営業", rate: "10.9", passMin: "60", passMax: "70", gain: "58", href: `${href}?career=it-saas-sales` },
+    { rank: "03", job: "経理・税務・財務", rate: "9.7", passMin: "45", passMax: "55", gain: "60", href },
+  ];
+  const select = (label) => `<label class="career-dx__field"><span>${label}</span><select><option value="" selected>選択してください</option></select></label>`;
+  const row = (item) => `<div class="career-tree__row">
+    <div class="career-tree__rail">
+      <div class="career-tree__badge">
+        <span class="career-tree__badge-label">転職割合</span>
+        <span class="career-tree__badge-num">${item.rate}<small>%</small></span>
+      </div>
+    </div>
+    <a class="career-tree__card" href="${item.href}" target="_blank" rel="noopener">
+      <div class="career-tree__head">
+        <div class="career-tree__rank">
+          <img class="career-tree__rank-bg1" src="assets/career-rank-bg1.svg" alt="">
+          <img class="career-tree__rank-bg2" src="assets/career-rank-bg2.svg" alt="">
+          <span>${item.rank}</span>
+        </div>
+        <span class="career-tree__job">${item.job}</span>
+      </div>
+      <div class="career-tree__metrics">
+        <div class="career-tree__metric">
+          <span class="career-tree__label">書類通過率</span>
+          <span class="career-tree__val"><b>${item.passMin}</b><span class="tilde">〜</span><b>${item.passMax}</b><span class="pct">%</span></span>
+        </div>
+        <div class="career-tree__metric">
+          <span class="career-tree__label">増収額の中央値</span>
+          <span class="career-tree__val"><span class="plus">+</span><b>${item.gain}</b><span class="unit">万円</span></span>
+        </div>
+      </div>
+    </a>
+  </div>`;
+  return `<section class="career-section career-dx">
+    <div class="career-dx__head">
+      <h2 class="career-dx__title"><img class="career-dx__logo" src="assets/career-dx-logo.png" alt="キャリアパス診断"></h2>
+    </div>
+    <div class="career-dx__profile">
+      <div class="career-dx__avatar"><span class="career-dx__avatar-icon"><img src="assets/career-user.svg" alt=""></span></div>
+      <p class="career-dx__who"><b>営業</b>(25-30歳、年収400-500万)</p>
+    </div>
+    <div class="career-tree">${paths.map(row).join("")}</div>
+    <div class="career-dx__lead-wrap"><p class="career-dx__lead">あなたの<em>キャリアパス</em>を<br>診断して見ませんか？</p></div>
+    <div class="career-dx__form">
+      ${select("現在の年齢")}
+      ${select("現在の年収")}
+      ${select("現在の職種")}
+      <button class="career-dx__start" type="button">診断をスタート <span aria-hidden="true">&gt;</span></button>
+      <p class="career-dx__note">一部の結果を表示します。すべて見るには会員登録が必要です。</p>
+    </div>
+    <p class="career-dx__fine">ご経験やご要望によっては、サービスをご提供できない場合があります。<br>海外在住の方は、本診断およびリクルートエージェントをご利用いただけません。</p>
+  </section>`;
+}
 function pathBanner() {
-  if (pattern === "b" || pattern === "c" || pattern === "d") return topicsBanner();
+  if (pattern === "b") return careerDiagnosis();
+  if (pattern === "a") return careerRail();
+  if (pattern === "botsu2") return topicsBanner();
   return `<a class="path-banner" href="https://www.r-agent.com/guide/careerpath/financial-insurance-sales/" target="_blank" rel="noopener">
     <span class="path-banner__label">
       <span class="path-banner__topic"><span>金融保険営業</span>が選ぶ</span>
@@ -973,14 +1310,21 @@ function viewjob() {
   </main>`;
 }
 document.getElementById("root").innerHTML = (content === "mix" && screen === "job" && mode !== "all") ? viewjob() : serp();
-const storyPeekToggle = document.querySelector(".story-peek__toggle");
-const storyPeekExcerpt = document.querySelector(".story-peek__excerpt");
-if (storyPeekToggle && storyPeekExcerpt) {
-  storyPeekToggle.addEventListener("click", () => {
-    const open = storyPeekToggle.getAttribute("aria-expanded") === "true";
-    storyPeekToggle.setAttribute("aria-expanded", open ? "false" : "true");
-    storyPeekExcerpt.hidden = open;
-    storyPeekToggle.querySelector(".story-peek__hint").textContent = open ? "一部を見る" : "閉じる";
+const storyPeekRoot = document.querySelector(".story-peek");
+if (storyPeekRoot) {
+  const flips = storyPeekRoot.querySelectorAll(".story-flip");
+  flips.forEach((flip) => {
+    const face = flip.querySelector(".story-card");
+    face.addEventListener("click", () => {
+      const open = flip.classList.contains("is-open");
+      flip.classList.toggle("is-open", !open);
+      face.setAttribute("aria-expanded", open ? "false" : "true");
+    });
+    flip.querySelector(".story-flip__back").addEventListener("click", (event) => {
+      if (event.target.closest(".story-peek__all")) return;
+      flip.classList.remove("is-open");
+      face.setAttribute("aria-expanded", "false");
+    });
   });
 }
 const storyScroller = document.querySelector(".story-rail__scroller");
@@ -1001,6 +1345,27 @@ if (storyScroller && storyDots.length) {
       const card = storyScroller.querySelector(".story-card");
       const step = card ? card.offsetWidth + 12 : 0;
       storyScroller.scrollTo({ left: step * i, behavior: "smooth" });
+    });
+  });
+}
+const careerScroller = document.querySelector(".career-rail__scroller");
+const careerDots = document.querySelectorAll(".career-rail__dots button");
+if (careerScroller && careerDots.length) {
+  const careerIndex = () => {
+    const card = careerScroller.querySelector(".career-slide");
+    const step = card ? card.offsetWidth + 12 : 1;
+    return Math.min(careerDots.length - 1, Math.max(0, Math.round(careerScroller.scrollLeft / step)));
+  };
+  const markCareerDot = () => {
+    const index = careerIndex();
+    careerDots.forEach((dot, i) => dot.classList.toggle("on", i === index));
+  };
+  careerScroller.addEventListener("scroll", markCareerDot, { passive: true });
+  careerDots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      const card = careerScroller.querySelector(".career-slide");
+      const step = card ? card.offsetWidth + 12 : 0;
+      careerScroller.scrollTo({ left: step * i, behavior: "smooth" });
     });
   });
 }
